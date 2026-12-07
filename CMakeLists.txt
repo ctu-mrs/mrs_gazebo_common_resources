@@ -70,8 +70,8 @@ add_library(MrsGazeboCommonResources_MulticopterMotorModel SHARED
   src/mrs_multicopter_motor_model.cpp
 )
 
-ament_target_dependencies(MrsGazeboCommonResources_MulticopterMotorModel
-  rclcpp
+target_link_libraries(MrsGazeboCommonResources_MulticopterMotorModel
+  rclcpp::rclcpp
 )
 
 target_link_libraries(MrsGazeboCommonResources_MulticopterMotorModel
@@ -108,10 +108,6 @@ ament_export_include_directories(
 
 ament_export_libraries(
   MrsGazeboCommonResources_MulticopterMotorModel
-)
-
-ament_target_dependencies(MrsGazeboCommonResources_MulticopterMotorModel
-  rclcpp
 )
 
 install(
