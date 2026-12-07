@@ -30,16 +30,11 @@ if(ENABLE_COVERAGE)
   add_definitions("-g")
 endif()
 
-if ($ENV{ROS_DISTRO} STREQUAL "jazzy")
-  set(GZ_VERSION "8")
-else()
-  message("Using unsupported ROS version! You have to MAKE MANUAL CHANGES in the CMakeLists.txt and ENSURE CORRECT ROS-GZ VERSION combination, e.g. jazzy + gz-sim8. See for reference: https://gazebosim.org/docs/latest/ros_installation/")
-endif()
-
 set(DEPENDENCIES
   ament_cmake
   rclcpp
-  gz-sim${GZ_VERSION}
+  gz_sim_vendor
+  gz_plugin_vendor
   ros_gz_sim
   std_msgs
   geometry_msgs
@@ -53,7 +48,10 @@ foreach(DEP IN LISTS DEPENDENCIES)
   find_package(${DEP} REQUIRED)
 endforeach()
 
-find_package(gz-plugin2 REQUIRED COMPONENTS register)
+# the gz_*_vendor packages provide version-less gz-sim and gz-plugin for the Gazebo release
+# paired with the ROS distro (Jazzy: Harmonic, gz-sim8; Lyrical: Jetty, gz-sim10)
+find_package(gz-sim REQUIRED)
+find_package(gz-plugin REQUIRED COMPONENTS register)
 
 include_directories(
   include
@@ -75,8 +73,8 @@ target_link_libraries(MrsGazeboCommonResources_MulticopterMotorModel
 )
 
 target_link_libraries(MrsGazeboCommonResources_MulticopterMotorModel
-  gz-sim${GZ_VERSION}
-  gz-plugin2::register
+  gz-sim::gz-sim
+  gz-plugin::register
 )
 
 ## --------------------------------------------------------------

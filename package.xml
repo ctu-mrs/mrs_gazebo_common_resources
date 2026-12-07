@@ -17,6 +17,8 @@
 
   <depend>rclcpp</depend>
   <depend>ros_gz</depend>
+  <depend>gz_sim_vendor</depend>
+  <depend>gz_plugin_vendor</depend>
   <depend>std_msgs</depend>
   <depend>geometry_msgs</depend>
   <depend>tf2</depend>
